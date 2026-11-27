@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HaqSetu – Your Money, Your Rights, Your Voice</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(15, 118, 110, 0.25);
+    }
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 20px; font-weight: 800;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.75rem; opacity: 0.92; }
+
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select.lang-select, .icon-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.32);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+    select.lang-select option { color: var(--text); background: #fff; }
+    .icon-btn:hover { background: rgba(255,255,255,0.26); }
+
+    .status-strip {
+      background: #ecfdf5;
+      border-bottom: 1px solid #a7f3d0;
+      padding: 7px 16px;
+      font-size: 0.8rem;
+      color: #065f46;
+    }
+    .status-strip.warn {
+      background: #fffbeb;
+      border-bottom-color: #fde68a;
+      color: #92400e;
+    }
+    .status-strip-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 860px) {
+      main { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
+    }
+
+    .demo-bar {
+      grid-column: 1 / -1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .demo-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .demo-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+    .chip-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel-header h2 { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+    .profile-strip {
+      padding: 10px 16px;
+      background: #f0fdfa;
+      border-bottom: 1px solid #ccfbf1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.76rem;
+    }
+    .profile-tag {
+      background: #fff;
+      border: 1px solid #99f6e4;
+      color: var(--primary-dark);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .voice-stage {
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .mic-btn {
+      width: 82px; height: 82px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: #fff;
+      font-size: 32px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+    .mic-btn:active { transform: scale(0.95); }
+    .mic-btn.listening {
+      background: linear-gradient(135deg, #dc2626, #f97316);
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+      70% { box-shadow: 0 0 0 20px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+    .mic-label { margin-top: 8px; font-weight: 800; font-size: 0.96rem; color: var(--primary-dark); }
+    .mic-sub { font-size: 0.79rem; color: var(--muted); margin-top: 2px; min-height: 18px; }
+
+    .chat-box {
+      padding: 14px 16px;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      max-width: 90%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .msg.ai {
+      align-self: flex-start;
+      background: #f1f5f9;
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      opacity: 0.78;
+    }
+    .speak-mini {
+      background: none;
+      border: none;
+      color: var(--primary-dark);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.75rem;
+    }
+    .typing-dots { font-style: italic; color: var(--primary-dark); font-size: 0.84rem; }
+
+    .quick-replies {
+      padding: 8px 16px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      background: #fafafa;
+    }
+    .input-row {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      background: #fff;
+    }
+    .input-row input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .input-row input:focus { border-color: var(--primary); }
+    .send-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .send-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .opp-list {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .opp-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fff;
+    }
+    .opp-card:hover { border-color: var(--primary); }
+    .opp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .opp-title { font-weight: 800; font-size: 0.96rem; color: var(--text); }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge.verified { background: var(--success-bg); color: var(--success); }
+    .badge.drafted { background: #dbeafe; color: #1e40af; }
+
+    .opp-benefit { margin: 8px 0; font-size: 0.95rem; font-weight: 800; color: var(--primary-dark); }
+    .opp-detail { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+    .doc-pills { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 12px; }
+    .doc-pill {
+      font-size: 0.74rem;
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #334155;
+      font-weight: 600;
+    }
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; }
+    .modal p.sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .checklist-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; padding: 6px 0; }
+    .consent-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 11px;
+      margin: 12px 0;
+      font-size: 0.82rem;
+    }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .packet-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: monospace;
+      font-size: 0.78rem;
+      padding: 12px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">हक़</div>
+      <div>
+        <h1 id="brandTitle">हक़सेतु (HaqSetu)</h1>
+        <p id="brandTagline">आपका पैसा, आपका अधिकार, आपकी आवाज़</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select" aria-label="Select Language">
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+        <option value="en-IN">English (India)</option>
+        <option value="hinglish">Hinglish (हिन्दी + Eng)</option>
+      </select>
+      <button class="icon-btn" id="ttsToggleBtn">🔊 आवाज़ चालू</button>
+    </div>
+  </div>
+</header>
+
+<div class="status-strip" id="statusStrip">
+  <div class="status-strip-inner">
+    <span id="statusText">🟢 बैकएंड Gemini AI से जुड़ा है — सीधे अपनी भाषा में बोलें या लिखें।</span>
+  </div>
+</div>
+
+<main>
+  <section class="demo-bar">
+    <span class="demo-label" id="demoBarLabel">डेमो देखें या सीधे बोलकर AI से बात करें:</span>
+    <div class="demo-actions">
+      <button class="chip-btn active" id="btnLiveMode">✨ लाइव AI सहायक</button>
+      <button class="chip-btn" id="btnFarmerDemo">🌾 किसान डेमो (हरियाणा)</button>
+      <button class="chip-btn" id="btnStudentDemo">🎓 छात्र डेमो (यूपी)</button>
+      <button class="chip-btn" id="btnReset">↺ नया शुरू करें</button>
+    </div>
+  </section>
+
+  <!-- Left Panel -->
+  <section class="panel">
+    <div class="panel-header">
+      <h2 id="chatPanelTitle">🎙️ लाइव AI आवाज़ सहायक</h2>
+      <span id="turnBadge" style="font-size:0.75rem;color:var(--muted);font-weight:700;">चरण 1: जानकारी दें</span>
+    </div>
+
+    <div class="profile-strip" id="profileStrip"></div>
+
+    <div class="voice-stage">
+      <button class="mic-btn" id="micBtn" aria-label="Speak to HaqSetu">🎤</button>
+      <div class="mic-label" id="micLabel">हक़सेतु से बोलें</div>
+      <div class="mic-sub" id="micSub">माइक दबाएं और अपना नाम, राज्य, ज़मीन/फ़सल, आय या कोई भी सवाल पूछें</div>
+    </div>
+
+    <div class="chat-box" id="chatBox"></div>
+    <div class="quick-replies" id="quickReplies"></div>
+
+    <form class="input-row" id="chatForm">
+      <input type="text" id="textInput" placeholder="यहाँ हिन्दी में लिखें या कोई भी सवाल पूछें..." autocomplete="off" />
+      <button type="submit" class="send-btn" id="sendBtn">भेजें</button>
+    </form>
+  </section>
+
+  <!-- Right Panel -->
+  <section class="panel">
+    <div class="panel-header">
+      <h2 id="oppPanelTitle">💰 आपकी पात्र योजनाएं और लाभ</h2>
+      <span id="oppCount" style="font-size:0.78rem;font-weight:700;color:var(--primary-dark);">0 योजनाएं</span>
+    </div>
+    <div class="opp-list" id="oppList"></div>
+  </section>
+</main>
+
+<!-- Draft Modal -->
+<div class="modal-backdrop" id="draftModal">
+  <div class="modal">
+    <h3 id="modalTitle">आवेदन ड्राफ्ट तैयार करें</h3>
+    <p class="sub" id="modalSub"></p>
+    <div class="field">
+      <label id="lblApplicantName">आवेदक का पूरा नाम (आधार के अनुसार)</label>
+      <input type="text" id="draftName" />
+    </div>
+    <div class="field">
+      <label id="lblLocation">राज्य और जिला / गाँव</label>
+      <input type="text" id="draftLocation" />
+    </div>
+    <div class="field">
+      <label id="lblSummary">आपकी पात्रता और विवरण</label>
+      <textarea id="draftSummary" rows="3"></textarea>
+    </div>
+    <div class="field">
+      <label id="lblDocs">आवश्यक दस्तावेज़ों की सूची</label>
+      <div id="draftChecklist"></div>
+    </div>
+    <div class="consent-box">
+      <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-weight:600;">
+        <input type="checkbox" id="consentCheck" style="margin-top:3px;" />
+        <span id="lblConsent">मैं पुष्टि करता/करती हूँ कि ऊपर दी गई सभी जानकारी सही है और आवेदन पैकेट तैयार करने की स्पष्ट अनुमति देता/देती हूँ।</span>
+      </label>
+    </div>
+    <div id="packetResult"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="closeModalBtn">बंद करें</button>
+      <button type="button" class="btn-primary" id="generatePacketBtn" style="width:auto;padding:10px 16px;">अनुमति दें और पैकेट बनाएं</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const UI_STRINGS = {
+    "hi-IN": {
+      brandTitle: "हक़सेतु (HaqSetu)",
+      brandTagline: "आपका पैसा, आपका अधिकार, आपकी आवाज़",
+      ttsOn: "🔊 आवाज़ चालू",
+      ttsOff: "🔇 आवाज़ बंद",
+      statusBackendAI: "🟢 सर्वर Gemini AI सक्रिय — सभी उपयोगकर्ताओं के लिए वास्तविक समय में हिन्दी में मार्गदर्शन उपलब्ध।",
+      statusNoKey: "ℹ सर्वर पर GEMINI_API_KEY सेट नहीं है — बिल्ट-इन मल्टी-फ़ैक्ट सहायक मोड सक्रिय है।",
+      demoBarLabel: "डेमो देखें या सीधे बोलकर AI से बात करें:",
+      btnLive: "✨ लाइव AI सहायक",
+      btnFarmer: "🌾 किसान डेमो (हरियाणा)",
+      btnStudent: "🎓 छात्र डेमो (यूपी)",
+      btnReset: "↺ नया शुरू करें",
+      chatPanelTitle: "🎙️ लाइव AI आवाज़ सहायक",
+      oppPanelTitle: "💰 आपकी पात्र योजनाएं और लाभ",
+      micLabel: "हक़सेतु से बोलें",
+      micListening: "सुन रहा हूँ... कृपया बोलें",
+      micSub: "माइक दबाएं और अपना नाम, राज्य, ज़मीन/फ़सल, आय या कोई भी सवाल पूछें",
+      micListeningSub: "अपना नाम, गाँव/राज्य, ज़मीन, फ़सल और ज़रूरत बताएं",
+      micFallback: "आवाज़ साफ नहीं आई या माइक बंद है — आप नीचे लिख सकते हैं या विकल्प चुन सकते हैं।",
+      inputPlaceholder: "यहाँ हिन्दी में लिखें या कोई भी सवाल पूछें...",
+      sendBtn: "भेजें",
+      listenBtn: "🔊 सुनें",
+      aiSenderLabel: "हक़सेतु AI",
+      thinkingText: "हक़सेतु AI सोच रहा है...",
+      emptyOpp: "अपनी जानकारी बोलें या लिखें—जैसे:<br><br><em>\"मेरा नाम रमेश है, मैं करनाल हरियाणा से किसान हूँ, मेरे पास 3 एकड़ ज़मीन है जिसमें गेहूँ और धान उगाता हूँ, सोलर पंप और फ़सल बीमा चाहिए, सालाना आय 1.6 लाख है\"</em>",
+      whyQualify: "आप क्यों पात्र हैं:",
+      officialPortal: "सरकारी पोर्टल:",
+      prepDraftBtn: "आवेदन ड्राफ्ट तैयार करें →",
+      viewDraftBtn: "आवेदन पैकेट देखें / बदलें",
+      verifiedBadge: "सत्यापित योजना",
+      draftReadyBadge: "ड्राफ्ट तैयार",
+      lblApplicantName: "आवेदक का पूरा नाम (आधार के अनुसार)",
+      lblLocation: "राज्य और जिला / गाँव",
+      lblSummary: "आपकी पात्रता और विवरण",
+      lblDocs: "आवश्यक दस्तावेज़ों की सूची",
+      lblConsent: "मैं पुष्टि करता/करती हूँ कि ऊपर दी गई सभी जानकारी सही है और आवेदन पैकेट तैयार करने की स्पष्ट अनुमति देता/देती हूँ।",
+      closeBtn: "बंद करें",
+      genPacketBtn: "अनुमति दें और पैकेट बनाएं",
+      consentAlert: "कृपया पहले सहमति (चेकबॉक्स) पर टिक करें।",
+      packetReadyMsg: "✅ आपकी अनुमति से आवेदन पैकेट तैयार है:",
+      packetSpoken: "आपकी अनुमति के साथ आवेदन पैकेट तैयार कर दिया गया है।",
+      greeting: "नमस्ते! हक़सेतु में आपका स्वागत है। आप अपने बारे में सब कुछ एक साथ बता सकते हैं—जैसे आपका नाम, राज्य, आप किसान हैं या छात्र, कितनी ज़मीन है, कौन-सी फ़सल उगाते हैं, और सालाना आय कितनी है। मैं आपके लिए सभी सरकारी योजनाएं और लाभ खोजूंगा।"
+    },
+    "en-IN": {
+      brandTitle: "HaqSetu",
+      brandTagline: "Your Money, Your Rights, Your Voice",
+      ttsOn: "🔊 Voice On",
+      ttsOff: "🔇 Muted",
+      statusBackendAI: "🟢 Backend Gemini AI Active — Real-time multi-fact guidance enabled for all users.",
+      statusNoKey: "ℹ Server GEMINI_API_KEY not set — running Built-in Multi-Fact Assistant mode.",
+      demoBarLabel: "Try Prototype or Speak to Live AI:",
+      btnLive: "✨ Live AI Assistant",
+      btnFarmer: "🌾 Farmer Demo (Haryana)",
+      btnStudent: "🎓 Student Demo (UP)",
+      btnReset: "↺ Reset",
+      chatPanelTitle: "🎙️ Live AI Voice Assistant",
+      oppPanelTitle: "💰 Discovered Entitlements",
+      micLabel: "Speak to HaqSetu",
+      micListening: "Listening... Speak freely",
+      micSub: "Tap the mic and share your name, state, land/crops, income or ask anything",
+      micListeningSub: "Say your name, state, land, crops, income & support needed",
+      micFallback: "Background noise or mic blocked — you can type or tap a quick option below.",
+      inputPlaceholder: "Tell everything in one sentence or ask any question...",
+      sendBtn: "Send",
+      listenBtn: "🔊 Listen",
+      aiSenderLabel: "HaqSetu AI",
+      thinkingText: "HaqSetu AI is thinking...",
+      emptyOpp: "Speak or type everything about your situation—for example:<br><br><em>\"My name is Ramesh, I am a farmer in Karnal Haryana with 3 acres of wheat and paddy, I need solar pump and crop insurance, income is 1.6 lakh\"</em>",
+      whyQualify: "Why you qualify:",
+      officialPortal: "Official Portal:",
+      prepDraftBtn: "Prepare Application Draft →",
+      viewDraftBtn: "View / Update Application Packet",
+      verifiedBadge: "Verified Match",
+      draftReadyBadge: "Draft Ready",
+      lblApplicantName: "Applicant Full Name (as per Aadhaar)",
+      lblLocation: "State & District / Village",
+      lblSummary: "Extracted Profile & Eligibility Evidence",
+      lblDocs: "Required Documents Checklist",
+      lblConsent: "I confirm that the details above are accurate and explicitly approve generating my application packet for submission.",
+      closeBtn: "Close",
+      genPacketBtn: "Approve & Generate Packet",
+      consentAlert: "Please tick the explicit consent checkbox first.",
+      packetReadyMsg: "✅ Human-Approved Application Packet Ready:",
+      packetSpoken: "Your application packet is ready and verified with your explicit consent.",
+      greeting: "Namaste! Welcome to HaqSetu. Tell me everything about yourself in one go—your name, state, occupation, land or education, income, and what help you need—and I will find every scheme you qualify for."
+    },
+    "hinglish": {
+      brandTitle: "HaqSetu (हक़सेतु)",
+      brandTagline: "Aapka Paisa, Aapka Haq, Aapki Awaaz",
+      ttsOn: "🔊 Awaaz On",
+      ttsOff: "🔇 Muted",
+      statusBackendAI: "🟢 Backend Gemini AI Active — Sabhi users ke liye real-time Hinglish guidance chalu hai.",
+      statusNoKey: "ℹ Server GEMINI_API_KEY not set — Built-in Multi-Fact Assistant mode active hai.",
+      demoBarLabel: "Demo Dekhein ya Seedha Live AI se Baat Karein:",
+      btnLive: "✨ Live AI Assistant",
+      btnFarmer: "🌾 Kisan Demo (Haryana)",
+      btnStudent: "🎓 Student Demo (UP)",
+      btnReset: "↺ Reset",
+      chatPanelTitle: "🎙️ Live AI Awaaz Assistant",
+      oppPanelTitle: "💰 Aapki Schemes aur Labh",
+      micLabel: "HaqSetu se Bolein",
+      micListening: "Sun raha hoon... Boliye",
+      micSub: "Mic dabayein aur apna naam, state, zameen/fasal, income ya sawal puchein",
+      micListeningSub: "Apna naam, gaon/state, zameen, fasal aur zaroorat batayein",
+      micFallback: "Awaaz clear nahi aayi — aap neeche type kar sakte hain ya option chunein.",
+      inputPlaceholder: "Yahan likhein ya koi bhi sawal puchein...",
+      sendBtn: "Bhejein",
+      listenBtn: "🔊 Sunein",
+      aiSenderLabel: "HaqSetu AI",
+      thinkingText: "HaqSetu AI soch raha hai...",
+      emptyOpp: "Apni poori jankari bolein ya likhein—jaise:<br><br><em>\"Mera naam Ramesh hai, main Karnal Haryana se kisan hoon, 3 acre zameen mein gehu aur dhaan ugata hoon, solar pump aur fasal bima chahiye, income 1.6 lakh hai\"</em>",
+      whyQualify: "Aap kyun eligible hain:",
+      officialPortal: "Official Portal:",
+      prepDraftBtn: "Application Draft Taiyar Karein →",
+      viewDraftBtn: "Application Packet Dekhein",
+      verifiedBadge: "Verified Match",
+      draftReadyBadge: "Draft Ready",
+      lblApplicantName: "Applicant ka Poora Naam (Aadhaar ke anusaar)",
+      lblLocation: "State aur District / Gaon",
+      lblSummary: "Aapki Profile aur Eligibility Details",
+      lblDocs: "Zaroori Documents ki List",
+      lblConsent: "Main confirm karta/karti hoon ki upar di gayi sabhi jankari sahi hai aur application packet banane ki anumati deta/deti hoon.",
+      closeBtn: "Band Karein",
+      genPacketBtn: "Approve & Packet Banayein",
+      consentAlert: "Kripya pehle consent checkbox par tick karein.",
+      packetReadyMsg: "✅ Aapki anumati se Application Packet taiyar hai:",
+      packetSpoken: "Aapki anumati ke saath application packet taiyar kar diya gaya hai.",
+      greeting: "Namaste! HaqSetu mein aapka swagat hai. Apne baare mein sab kuch ek saath batayein—jaise aapka naam, state, kheti ya padhai, kitni zameen hai, annual income aur kya help chahiye—main aapke liye saari sahi schemes nikalunga."
+    }
+  };
+
+  const SCHEMES_DB = [
+    {
+      id: "pm-kisan",
+      roles: ["farmer"],
+      name: { "en-IN": "PM-KISAN Samman Nidhi", "hi-IN": "पीएम-किसान सम्मान निधि योजना", "hinglish": "PM-KISAN Samman Nidhi Yojana" },
+      benefit: { "en-IN": "₹6,000 / year (3 installments of ₹2,000)", "hi-IN": "₹6,000 प्रति वर्ष (₹2,000 की 3 किस्तों में सीधे बैंक खाते में)", "hinglish": "₹6,000 / saal (₹2,000 ki 3 kiston mein)" },
+      eligibility: { "en-IN": "Landholding farmer families with cultivable land records.", "hi-IN": "खेती योग्य ज़मीन रखने वाले सभी किसान परिवार इसके पात्र हैं।", "hinglish": "Kheti yogya zameen rakhne wale sabhi kisan parivar eligible hain." },
+      docs: {
+        "en-IN": ["Aadhaar Card", "Land Record (Khasra/Jamabandi)", "Bank Passbook", "Mobile Number"],
+        "hi-IN": ["आधार कार्ड", "ज़मीन की फ़र्द / खसरा-खतौनी", "आधार से जुड़ी बैंक पासबुक", "मोबाइल नंबर"],
+        "hinglish": ["Aadhaar Card", "Zameen ki Fard / Jamabandi", "Bank Passbook", "Mobile Number"]
+      },
+      portal: "pmkisan.gov.in"
+    },
+    {
+      id: "pmfby",
+      roles: ["farmer"],
+      name: { "en-IN": "Pradhan Mantri Fasal Bima Yojana (PMFBY)", "hi-IN": "प्रधानमंत्री फ़सल बीमा योजना (PMFBY)", "hinglish": "Pradhan Mantri Fasal Bima Yojana (PMFBY)" },
+      benefit: { "en-IN": "Up to 100% crop loss cover (1.5%–2% farmer premium)", "hi-IN": "प्राकृतिक आपदा से फ़सल नुकसान पर 100% तक मुआवज़ा (किसान प्रीमियम मात्र 1.5%–2%)", "hinglish": "Fasal nuksan par 100% tak muavza (sirf 1.5%–2% premium)" },
+      eligibility: { "en-IN": "Farmers growing notified Kharif/Rabi crops (Wheat, Paddy, Mustard, Cotton).", "hi-IN": "गेहूँ, धान, सरसों, कपास आदि अधिसूचित फ़सलें उगाने वाले किसान।", "hinglish": "Gehu, dhaan, sarson, kapas ugane wale sabhi kisan." },
+      docs: {
+        "en-IN": ["Land Possession Certificate", "Sowing Certificate", "Aadhaar Card", "Bank Passbook"],
+        "hi-IN": ["ज़मीन की फ़र्द / बटाई प्रमाण पत्र", "बुवाई प्रमाण पत्र (पटवारी/CSC)", "आधार कार्ड", "बैंक पासबुक"],
+        "hinglish": ["Zameen ki Fard", "Buwai Praman Patra", "Aadhaar Card", "Bank Passbook"]
+      },
+      portal: "pmfby.gov.in"
+    },
+    {
+      id: "pm-kusum",
+      roles: ["farmer"],
+      name: { "en-IN": "PM-KUSUM Solar Irrigation Pump Subsidy", "hi-IN": "पीएम-कुसुम सोलर सिंचाई पंप सब्सिडी योजना", "hinglish": "PM-KUSUM Solar Pump Subsidy Yojana" },
+      benefit: { "en-IN": "60%–75% Government Subsidy on solar water pumps (2 HP to 10 HP)", "hi-IN": "सोलर सिंचाई पंप (2 HP से 10 HP) पर 60% से 75% तक सरकारी सब्सिडी", "hinglish": "Solar pump (2 HP se 10 HP) par 60% se 75% tak subsidy" },
+      eligibility: { "en-IN": "Farmers with agricultural land needing solar irrigation pumps.", "hi-IN": "सिंचाई के लिए सोलर पंप लगवाने वाले भूमिधर किसान।", "hinglish": "Sinchai ke liye solar pump lagwane wale kisan." },
+      docs: {
+        "en-IN": ["Land Ownership Proof", "Aadhaar Card", "Bank Account Details", "Water Source Declaration"],
+        "hi-IN": ["ज़मीन की जमाबंदी / खतौनी", "आधार कार्ड", "बैंक पासबुक", "सिंचाई स्रोत घोषणा पत्र"],
+        "hinglish": ["Zameen ki Jamabandi", "Aadhaar Card", "Bank Passbook", "Sinchai Declaration"]
+      },
+      portal: "pmkusum.mnre.gov.in"
+    },
+    {
+      id: "kcc",
+      roles: ["farmer"],
+      name: { "en-IN": "Kisan Credit Card (KCC) — 4% Interest Loan", "hi-IN": "किसान क्रेडिट कार्ड (KCC) — मात्र 4% ब्याज पर ऋण", "hinglish": "Kisan Credit Card (KCC) — 4% Byaj Loan" },
+      benefit: { "en-IN": "Up to ₹3,00,000 crop/dairy loan at effective 4% annual interest", "hi-IN": "खाद, बीज और पशुपालन के लिए ₹3,00,000 तक का ऋण मात्र 4% सालाना ब्याज पर", "hinglish": "Khad, beej aur dairy ke liye ₹3,00,000 tak loan sirf 4% byaj par" },
+      eligibility: { "en-IN": "Cultivator farmers, tenant farmers, and dairy/livestock farmers.", "hi-IN": "खेती करने वाले किसान, बटाईदार और पशुपालक किसान।", "hinglish": "Kheti karne wale kisan aur pashupalak." },
+      docs: {
+        "en-IN": ["Aadhaar & PAN Card", "Land Records", "Passport Photos", "Bank Account"],
+        "hi-IN": ["आधार और पैन कार्ड", "ज़मीन के कागज़ात", "पासपोर्ट फोटो", "बैंक खाता विवरण"],
+        "hinglish": ["Aadhaar & PAN Card", "Zameen ke Kagazat", "Photo", "Bank Account"]
+      },
+      portal: "jansamarth.in"
+    },
+    {
+      id: "haryana-mfmb",
+      roles: ["farmer"],
+      states: ["Haryana"],
+      name: { "en-IN": "Haryana Meri Fasal Mera Byora & Bhavantar Bharpayee", "hi-IN": "हरियाणा मेरी फ़सल मेरा ब्यौरा और भावांतर भरपाई योजना", "hinglish": "Haryana Meri Fasal Mera Byora Yojana" },
+      benefit: { "en-IN": "Direct MSP procurement + ₹1,000/acre bonus & price-deficit compensation", "hi-IN": "मंडी में MSP पर सीधी खरीद + ₹1,000/एकड़ प्रोत्साहन और भाव अंतर मुआवज़ा", "hinglish": "MSP par seedhi kharid + ₹1,000/acre bonus aur muavza" },
+      eligibility: { "en-IN": "Farmers cultivating land in Haryana with Parivar Pehchan Patra (PPP).", "hi-IN": "हरियाणा में खेती करने वाले किसान (परिवार पहचान पत्र आवश्यक)।", "hinglish": "Haryana mein kheti karne wale kisan (Family ID zaroori)." },
+      docs: {
+        "en-IN": ["Parivar Pehchan Patra (Family ID)", "Aadhaar Card", "Jamabandi / Khasra Number", "Bank Passbook"],
+        "hi-IN": ["परिवार पहचान पत्र (PPP Family ID)", "आधार कार्ड", "ज़मीन का खसरा / मुरब्बा नंबर", "बैंक पासबुक"],
+        "hinglish": ["Parivar Pehchan Patra (Family ID)", "Aadhaar Card", "Khasra Number", "Bank Passbook"]
+      },
+      portal: "fasal.haryana.gov.in"
+    },
+    {
+      id: "pm-usp",
+      roles: ["student"],
+      name: { "en-IN": "PM-USP Central Sector Scholarship Scheme", "hi-IN": "पीएम-यूएसपी केंद्रीय क्षेत्र छात्रवृत्ति योजना", "hinglish": "PM-USP Central Sector Scholarship" },
+      benefit: { "en-IN": "₹12,000 – ₹20,000 / year directly via DBT", "hi-IN": "कॉलेज की पढ़ाई के लिए ₹12,000 से ₹20,000 प्रति वर्ष सीधे बैंक खाते में", "hinglish": "₹12,000 – ₹20,000 / saal seedhe bank account mein" },
+      eligibility: { "en-IN": "Above 80th percentile in Class 12; family income under ₹4.5 Lakh/year.", "hi-IN": "12वीं कक्षा में 80% से अधिक अंक और पारिवारिक आय ₹4.5 लाख/वर्ष से कम।", "hinglish": "Class 12 mein 80%+ marks aur family income ₹4.5 Lakh se kam." },
+      docs: {
+        "en-IN": ["Class 12 Marksheet", "Income Certificate", "Aadhaar Card", "College Bonafide & Bank Passbook"],
+        "hi-IN": ["12वीं की मार्कशीट", "आय प्रमाण पत्र", "आधार कार्ड", "कॉलेज बोनाफाइड और बैंक पासबुक"],
+        "hinglish": ["Class 12 Marksheet", "Income Certificate", "Aadhaar Card", "College Bonafide"]
+      },
+      portal: "scholarships.gov.in (NSP)"
+    },
+    {
+      id: "post-matric",
+      roles: ["student"],
+      name: { "en-IN": "NSP / State Post-Matric Scholarship", "hi-IN": "पोस्ट-मैट्रिक छात्रवृत्ति और शुल्क प्रतिपूर्ति योजना", "hinglish": "Post-Matric Scholarship Yojana" },
+      benefit: { "en-IN": "Full tuition fee reimbursement + ₹5,500/yr maintenance", "hi-IN": "पूरी ट्यूशन फीस वापसी + ₹5,500 प्रति वर्ष छात्र भत्ता", "hinglish": "Poori tuition fee wapsi + ₹5,500/saal bhatta" },
+      eligibility: { "en-IN": "Enrolled in recognized degree/diploma; annual family income under ₹2.5 Lakh.", "hi-IN": "मान्यता प्राप्त कॉलेज/डिप्लोमा में अध्ययनरत छात्र (वार्षिक आय ₹2.5 लाख से कम)।", "hinglish": "College/diploma student jinki family income ₹2.5 Lakh se kam ho." },
+      docs: {
+        "en-IN": ["Income Certificate", "Caste/Domicile Certificate", "Previous Marksheet", "Fee Receipt"],
+        "hi-IN": ["आय प्रमाण पत्र", "जाति एवं निवास प्रमाण पत्र", "पिछली परीक्षा की मार्कशीट", "फीस रसीद"],
+        "hinglish": ["Income Certificate", "Domicile Certificate", "Previous Marksheet", "Fee Receipt"]
+      },
+      portal: "scholarships.gov.in"
+    },
+    {
+      id: "ayushman",
+      roles: ["farmer", "senior", "business", "salaried"],
+      name: { "en-IN": "Ayushman Bharat PM-JAY (₹5 Lakh Health Cover)", "hi-IN": "आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना (₹5 लाख मुफ़्त इलाज)", "hinglish": "Ayushman Bharat PM-JAY (₹5 Lakh Muft Ilaj)" },
+      benefit: { "en-IN": "₹5,00,000 / family / year cashless hospitalisation", "hi-IN": "प्रति परिवार ₹5,00,000 प्रति वर्ष तक मुफ़्त अस्पताल इलाज", "hinglish": "₹5,00,000 / parivar / saal muft hospital ilaj" },
+      eligibility: { "en-IN": "Senior citizens aged 70+ or eligible low-income ration card families.", "hi-IN": "70 वर्ष से अधिक के सभी बुजुर्ग और पात्र राशन कार्ड धारक परिवार।", "hinglish": "70+ saal ke buzurg aur patra ration card parivar." },
+      docs: {
+        "en-IN": ["Aadhaar Card", "Ration Card / Family ID", "Mobile Number"],
+        "hi-IN": ["आधार कार्ड", "राशन कार्ड / परिवार पहचान पत्र", "मोबाइल नंबर"],
+        "hinglish": ["Aadhaar Card", "Ration Card / Family ID", "Mobile Number"]
+      },
+      portal: "beneficiary.nha.gov.in"
+    },
+    {
+      id: "rbi-udgam",
+      roles: ["farmer", "senior", "salaried", "business"],
+      name: { "en-IN": "RBI UDGAM Unclaimed Bank Deposits Recovery", "hi-IN": "RBI UDGAM — पुराने भूले हुए बैंक खाते/FD का पैसा वापस पाएं", "hinglish": "RBI UDGAM — Purane Bank Account ka Paisa Wapas Payein" },
+      benefit: { "en-IN": "100% recovery of forgotten bank/FD/cooperative balances", "hi-IN": "10 साल से पुराने निष्क्रिय बैंक खातों या FD का 100% पैसा ब्याज सहित वापस", "hinglish": "Purane band bank khate ya FD ka 100% paisa wapas" },
+      eligibility: { "en-IN": "Any citizen or legal heir with inactive bank deposits (10+ years).", "hi-IN": "कोई भी नागरिक या कानूनी वारिस जिनका पुराना बैंक खाता/जमा राशि बकाया है।", "hinglish": "Koi bhi nagrik ya waris jinka purana bank khata baki hai." },
+      docs: {
+        "en-IN": ["PAN / Aadhaar ID", "Old Passbook / Account Number", "Heir Certificate (if claiming for parent)"],
+        "hi-IN": ["आधार / पैन कार्ड", "पुरानी पासबुक या खाता संख्या", "वारिस प्रमाण पत्र (यदि माता-पिता का खाता हो)"],
+        "hinglish": ["Aadhaar / PAN Card", "Purani Passbook", "Heir Certificate"]
+      },
+      portal: "udgam.rbi.org.in"
+    }
+  ];
+
+  const state = {
+    lang: "hi-IN",
+    ttsEnabled: true,
+    serverKeyAvailable: true,
+    profile: {
+      name: null, role: null, stateName: null, district: null,
+      landSize: null, crops: [], income: null, needs: [], confirmed: false
+    },
+    messages: [],
+    opportunities: [],
+    activeDraftId: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const t = (key) => (UI_STRINGS[state.lang] || UI_STRINGS["hi-IN"])[key] || UI_STRINGS["en-IN"][key];
+
+  let cachedVoices = [];
+  if ("speechSynthesis" in window) {
+    const loadVoices = () => { cachedVoices = window.speechSynthesis.getVoices(); };
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function speakText(text) {
+    if (!state.ttsEnabled || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const clean = text.replace(/[*#_`•]/g, " ").replace(/\s+/g, " ").trim();
+    const utter = new SpeechSynthesisUtterance(clean);
+    const targetLang = (state.lang === "hi-IN" || state.lang === "hinglish") ? "hi-IN" : "en-IN";
+    utter.lang = targetLang;
+    const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+    const exactVoice = voices.find(v => v.lang.toLowerCase() === targetLang.toLowerCase())
+      || voices.find(v => v.lang.toLowerCase().startsWith(targetLang.split("-")[0]));
+    if (exactVoice) utter.voice = exactVoice;
+    utter.rate = 0.95;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function updateStatusBanner() {
+    const strip = $("statusStrip");
+    if (state.serverKeyAvailable) {
+      strip.classList.remove("warn");
+      $("statusText").textContent = t("statusBackendAI");
+    } else {
+      strip.classList.add("warn");
+      $("statusText").textContent = t("statusNoKey");
+    }
+  }
+
+  function applyLanguageToUI() {
+    $("brandTitle").textContent = t("brandTitle");
+    $("brandTagline").textContent = t("brandTagline");
+    $("ttsToggleBtn").textContent = state.ttsEnabled ? t("ttsOn") : t("ttsOff");
+    $("demoBarLabel").textContent = t("demoBarLabel");
+    $("btnLiveMode").textContent = t("btnLive");
+    $("btnFarmerDemo").textContent = t("btnFarmer");
+    $("btnStudentDemo").textContent = t("btnStudent");
+    $("btnReset").textContent = t("btnReset");
+    $("chatPanelTitle").textContent = t("chatPanelTitle");
+    $("oppPanelTitle").textContent = t("oppPanelTitle");
+    $("micLabel").textContent = t("micLabel");
+    $("micSub").textContent = t("micSub");
+    $("textInput").placeholder = t("inputPlaceholder");
+    $("sendBtn").textContent = t("sendBtn");
+    $("lblApplicantName").textContent = t("lblApplicantName");
+    $("lblLocation").textContent = t("lblLocation");
+    $("lblSummary").textContent = t("lblSummary");
+    $("lblDocs").textContent = t("lblDocs");
+    $("lblConsent").textContent = t("lblConsent");
+    $("closeModalBtn").textContent = t("closeBtn");
+    $("generatePacketBtn").textContent = t("genPacketBtn");
+    updateStatusBanner();
+    renderProfileStrip();
+    renderChat(false);
+    renderOpportunities();
+  }
+
+  function renderProfileStrip() {
+    const p = state.profile;
+    const isHi = state.lang === "hi-IN";
+    const roleNames = {
+      farmer: isHi ? "किसान (Farmer)" : "Farmer",
+      student: isHi ? "छात्र (Student)" : "Student",
+      senior: isHi ? "वरिष्ठ नागरिक" : "Senior Citizen",
+      business: isHi ? "छोटा व्यापार" : "Small Business",
+      salaried: isHi ? "वेतनभोगी" : "Salaried"
+    };
+    const tags = isHi ? [
+      `नाम: ${p.name || "अज्ञात"}`,
+      `वर्ग: ${p.role ? (roleNames[p.role] || p.role) : "चयन नहीं"}`,
+      `स्थान: ${[p.district, p.stateName].filter(Boolean).join(", ") || "चयन नहीं"}`,
+      p.landSize ? `ज़मीन: ${p.landSize}` : null,
+      p.crops.length ? `फ़सल: ${p.crops.join(", ")}` : null,
+      `आय: ${p.income || "चयन नहीं"}`,
+      p.confirmed ? "✅ सत्यापित" : "⏳ पुष्टि बाकी"
+    ].filter(Boolean) : [
+      `Name: ${p.name || "Not set"}`,
+      `Role: ${p.role ? (roleNames[p.role] || p.role) : "Not set"}`,
+      `Location: ${[p.district, p.stateName].filter(Boolean).join(", ") || "Not set"}`,
+      p.landSize ? `Land: ${p.landSize}` : null,
+      p.crops.length ? `Crops: ${p.crops.join(", ")}` : null,
+      `Income: ${p.income || "Not set"}`,
+      p.confirmed ? "✅ Verified" : "⏳ Pending confirmation"
+    ].filter(Boolean);
+    $("profileStrip").innerHTML = tags.map(tag => `<span class="profile-tag">${tag}</span>`).join("");
+  }
+
+  function renderChat(showThinking = false) {
+    const box = $("chatBox");
+    box.innerHTML = "";
+    state.messages.forEach((m) => {
+      const div = document.createElement("div");
+      div.className = `msg ${m.sender}`;
+      div.innerHTML = `<div>${m.text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</div>`;
+      if (m.sender === "ai") {
+        const meta = document.createElement("div");
+        meta.className = "msg-meta";
+        const btn = document.createElement("button");
+        btn.className = "speak-mini";
+        btn.textContent = t("listenBtn");
+        btn.onclick = () => speakText(m.text);
+        meta.appendChild(document.createTextNode(t("aiSenderLabel")));
+        meta.appendChild(btn);
+        div.appendChild(meta);
+      }
+      box.appendChild(div);
+    });
+    if (showThinking) {
+      const th = document.createElement("div");
+      th.className = "msg ai typing-dots";
+      th.textContent = "🤖 " + t("thinkingText");
+      box.appendChild(th);
+    }
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function renderQuickReplies(chips) {
+    const container = $("quickReplies");
+    container.innerHTML = "";
+    chips.forEach((label) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip-btn";
+      b.textContent = label;
+      b.onclick = () => handleUserTurn(label);
+      container.appendChild(b);
+    });
+  }
+
+  function renderOpportunities() {
+    const list = $("oppList");
+    const isHi = state.lang === "hi-IN";
+    $("oppCount").textContent = isHi
+      ? `${state.opportunities.length} योजनाएं`
+      : `${state.opportunities.length} Match${state.opportunities.length === 1 ? "" : "es"}`;
+
+    if (!state.opportunities.length) {
+      list.innerHTML = `<div class="empty-state">${t("emptyOpp")}</div>`;
+      return;
+    }
+    list.innerHTML = "";
+    state.opportunities.forEach((opp) => {
+      const langKey = state.lang === "hi-IN" ? "hi-IN" : state.lang === "hinglish" ? "hinglish" : "en-IN";
+      const title = opp.name[langKey] || opp.name["en-IN"];
+      const benefit = opp.benefit[langKey] || opp.benefit["en-IN"];
+      const elig = opp.customReason?.[langKey] || opp.eligibility[langKey] || opp.eligibility["en-IN"];
+      const docs = opp.docs[langKey] || opp.docs["en-IN"];
+
+      const card = document.createElement("div");
+      card.className = "opp-card";
+      card.innerHTML = `
+        <div class="opp-top">
+          <div class="opp-title">${title}</div>
+          <span class="badge ${opp.drafted ? "drafted" : "verified"}">${opp.drafted ? t("draftReadyBadge") : t("verifiedBadge")}</span>
+        </div>
+        <div class="opp-benefit">${benefit}</div>
+        <div class="opp-detail"><strong>${t("whyQualify")}</strong> ${elig}</div>
+        <div class="opp-detail"><strong>${t("officialPortal")}</strong> ${opp.portal}</div>
+        <div class="doc-pills">
+          ${docs.map(d => `<span class="doc-pill">📄 ${d}</span>`).join("")}
+        </div>
+        <button class="btn-primary" data-id="${opp.id}">
+          ${opp.drafted ? t("viewDraftBtn") : t("prepDraftBtn")}
+        </button>
+      `;
+      card.querySelector("button").onclick = () => openDraftModal(opp.id);
+      list.appendChild(card);
+    });
+  }
+
+  function extractAllFactsFromText(text) {
+    const tLower = text.toLowerCase();
+    const p = state.profile;
+
+    const hiName = text.match(/(?:मेरा नाम|नाम)\s+([^\s,।]+(?:\s+[^\s,।]+)?)\s*(?:है|हूँ)?/);
+    const enName = text.match(/(?:my name is|i am|mera naam|naam)\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)/i);
+    if (hiName && !["किसान", "छात्र", "हरियाणा"].includes(hiName[1])) p.name = hiName[1];
+    else if (enName && !["farmer", "kisan", "student", "from", "living", "in", "a"].includes(enName[1].toLowerCase())) {
+      p.name = enName[1].replace(/\b\w/g, l => l.toUpperCase());
+    }
+
+    if (/(farmer|kisan|kisaan|kheti|agriculture|crop|acre|bigha|hectare|fasal|किसान|खेती|फ़सल|फसल|एकड़|बीघा|हेक्टेयर)/i.test(text)) p.role = "farmer";
+    else if (/(student|college|scholarship|study|padhai|btech|ba|bsc|class 12|छात्र|छात्रा|स्कॉलरशिप|छात्रवृत्ति|पढ़ाई|कॉलेज)/i.test(text)) p.role = "student";
+    else if (/(senior|retired|pension|old age|60|65|70|बुजुर्ग|वृद्ध|पेंशन)/i.test(text)) p.role = "senior";
+    else if (/(business|shop|dukan|msme|mudra|vendor|व्यापार|दुकान|व्यवसाय)/i.test(text)) p.role = "business";
+    else if (/(salaried|job|employee|naukri|pf|epfo|नौकरी)/i.test(text)) p.role = "salaried";
+
+    const statePairs = [
+      [/haryana|हरियाणा/i, "Haryana"], [/uttar pradesh|\bup\b|उत्तर प्रदेश|यूपी/i, "Uttar Pradesh"],
+      [/maharashtra|महाराष्ट्र/i, "Maharashtra"], [/bihar|बिहार/i, "Bihar"],
+      [/rajasthan|राजस्थान/i, "Rajasthan"], [/madhya pradesh|\bmp\b|मध्य प्रदेश/i, "Madhya Pradesh"],
+      [/punjab|पंजाब/i, "Punjab"], [/gujarat|गुजरात/i, "Gujarat"], [/delhi|दिल्ली/i, "Delhi"]
+    ];
+    for (const [rx, canonical] of statePairs) {
+      if (rx.test(text)) { p.stateName = canonical; break; }
+    }
+
+    const districtPairs = [
+      [/karnal|करनाल/i, "Karnal", "Haryana"], [/hisar|हिसार/i, "Hisar", "Haryana"],
+      [/gurugram|gurgaon|गुरुग्राम|गुड़गांव/i, "Gurugram", "Haryana"],
+      [/lucknow|लखनऊ/i, "Lucknow", "Uttar Pradesh"], [/varanasi|वाराणसी/i, "Varanasi", "Uttar Pradesh"]
+    ];
+    for (const [rx, dist, st] of districtPairs) {
+      if (rx.test(text)) { p.district = dist; if (!p.stateName) p.stateName = st; break; }
+    }
+
+    const landMatch = text.match(/(\d+(?:\.\d+)?|I|एक|दो|तीन|चार|पाँच)\s*(acre|acres|bigha|hectare|hectares|killa|एकड़|बीघा|हेक्टेयर)/i);
+    if (landMatch) {
+      const numMap = { "I": "1", "एक": "1", "दो": "2", "तीन": "3", "चार": "4", "पाँच": "5" };
+      p.landSize = `${numMap[landMatch[1]] || landMatch[1]} ${landMatch[2]}`;
+      if (!p.role) p.role = "farmer";
+    }
+
+    const cropPairs = [
+      [/gehu|wheat|गेहूं|गेहूँ/i, "गेहूँ (Wheat)"], [/dhaan|paddy|rice|धान|चावल/i, "धान (Paddy)"],
+      [/sarson|mustard|सरसों/i, "सरसों (Mustard)"], [/kapas|cotton|कपास/i, "कपास (Cotton)"]
+    ];
+    for (const [rx, label] of cropPairs) {
+      if (rx.test(text) && !p.crops.includes(label)) p.crops.push(label);
+    }
+
+    const lakhMatch = text.match(/(\d+(?:\.\d+)?)\s*(lakh|lac|लाख)/i);
+    if (lakhMatch) p.income = `₹${lakhMatch[1]} लाख / वर्ष`;
+
+    if (/(yes|haan|ha|hanji|correct|sahi|bilkul|confirm|ok|okay|हाँ|हां|जी|सही|ठीक|बिल्कुल)/i.test(tLower) && p.role) {
+      p.confirmed = true;
+    }
+  }
+
+  function buildPersonalizedSchemes(extraIds = []) {
+    const p = state.profile;
+    const role = p.role || "farmer";
+    const idSet = new Set(extraIds);
+
+    return SCHEMES_DB.filter(s => {
+      if (s.states && (!p.stateName || !s.states.includes(p.stateName))) return false;
+      return s.roles.includes(role) || idSet.has(s.id);
+    }).map(s => {
+      const customReason = { ...s.eligibility };
+      if (s.id === "pm-kisan" && p.landSize) {
+        customReason["hi-IN"] = `आपके पास ${p.landSize} खेती योग्य ज़मीन होने के कारण आप सीधे ₹6,000 वार्षिक सहायता के पात्र हैं।`;
+        customReason["en-IN"] = `Eligible as a landholding farmer with ${p.landSize} agricultural land.`;
+        customReason["hinglish"] = `Aapke paas ${p.landSize} zameen hone ke karan aap ₹6,000/saal ke liye eligible hain.`;
+      }
+      return { ...s, customReason, drafted: false };
+    });
+  }
+
+  function buildSystemPrompt() {
+    const langRule = state.lang === "hi-IN"
+      ? "MANDATORY LANGUAGE: Write 'spoken_reply' and 'quick_replies' 100% in natural, easy-to-understand HINDI (Devanagari script: नमस्ते, किसान, योजना). Never reply in English."
+      : state.lang === "hinglish"
+      ? "MANDATORY LANGUAGE: Write 'spoken_reply' and 'quick_replies' in natural Hinglish (Hindi written in Roman script)."
+      : "MANDATORY LANGUAGE: Write 'spoken_reply' and 'quick_replies' in simple, warm Indian English.";
+
+    return `You are HaqSetu (हक़सेतु), an empathetic, real-time Indian financial & government scheme AI assistant for farmers, students, senior citizens, and small businesses.
+${langRule}
+
+Current extracted profile: ${JSON.stringify(state.profile)}
+Available verified scheme IDs: ${SCHEMES_DB.map(s => `${s.id} (${s.name["en-IN"]})`).join(", ")}.
+
+Instructions:
+1. Extract ALL facts mentioned by the user (name, role [farmer/student/senior/business/salaried], stateName, district, landSize, crops, income, needs) into updated_profile.
+2. Answer any specific scheme or eligibility question directly and warmly in the mandatory language.
+3. If the user shared details and confirmed is false, repeat back all extracted details clearly in the mandatory language and ask if it is correct.
+4. Once confirmed is true (or user confirmed accuracy), set matched_scheme_ids to all matching scheme IDs and guide them to click 'Prepare Application Draft' on the cards.
+5. Keep 'spoken_reply' under 85 words so it sounds natural when spoken aloud.
+6. Return ONLY valid JSON matching:
+{"spoken_reply":"string","updated_profile":{"name":null,"role":null,"stateName":null,"district":null,"landSize":null,"crops":[],"income":null,"needs":[],"confirmed":false},"matched_scheme_ids":[],"quick_replies":["string","string"]}`;
+  }
+
+  function runLocalFallbackAI() {
+    const p = state.profile;
+    const isHi = state.lang === "hi-IN";
+    if (p.role && (p.stateName || p.landSize || p.crops.length || p.income)) {
+      if (!p.confirmed) {
+        const details = isHi
+          ? [p.name ? `नाम: **${p.name}**` : null, `वर्ग: **${p.role === "farmer" ? "किसान" : p.role}**`, p.stateName ? `राज्य: **${p.stateName}**` : null, p.landSize ? `ज़मीन: **${p.landSize}**` : null, p.income ? `आय: **${p.income}**` : null].filter(Boolean).join(" • ")
+          : `Role: **${p.role}** • State: **${p.stateName || "India"}** • Land: **${p.landSize || "N/A"}**`;
+        return {
+          reply: isHi
+            ? `मैंने आपकी यह जानकारी समझी है:\n${details}\n\nक्या यह जानकारी सही है? **"हाँ, सही है"** बोलें।`
+            : `I understood: ${details}. Is this correct?`,
+          chips: isHi ? ["हाँ, बिल्कुल सही है"] : ["Yes, that is correct"]
+        };
+      }
+      state.opportunities = buildPersonalizedSchemes();
+      renderOpportunities();
+      return {
+        reply: isHi
+          ? `धन्यवाद! आपके लिए **${state.opportunities.length} योजनाएं** मिल गई हैं। दाईं ओर किसी भी कार्ड पर **आवेदन ड्राफ्ट तैयार करें** दबाएं।`
+          : `Confirmed! Found **${state.opportunities.length} matching schemes** on the right.`,
+        chips: isHi ? ["पहला आवेदन ड्राफ्ट तैयार करें", "नया शुरू करें"] : ["Prepare first application draft", "Reset conversation"]
+      };
+    }
+    return {
+      reply: isHi
+        ? "कृपया अपना नाम, राज्य, ज़मीन या फ़सल और सालाना आय बताएं—मैं आपके लिए सरकारी योजनाएं खोजूंगा।"
+        : "Tell me your name, state, land/crops, and annual income so I can match your schemes.",
+      chips: isHi
+        ? ["मेरा नाम रमेश है, मैं करनाल हरियाणा से किसान हूँ, 3 एकड़ गेहूँ और धान है, सोलर पंप और फ़सल बीमा चाहिए, आय 1.6 लाख है"]
+        : ["My name is Ramesh, farmer in Karnal Haryana, 3 acres wheat and paddy, need solar pump and crop insurance, income 1.6 lakh"]
+    };
+  }
+
+  async function handleUserTurn(rawText) {
+    const text = rawText.trim();
+    if (!text) return;
+
+    if (text === "नया शुरू करें" || text.toLowerCase() === "reset conversation") {
+      resetSession();
+      return;
+    }
+    if ((text.includes("पहला आवेदन ड्राफ्ट") || text.toLowerCase().includes("prepare first application draft")) && state.opportunities.length) {
+      openDraftModal(state.opportunities[0].id);
+      return;
+    }
+
+    extractAllFactsFromText(text);
+    renderProfileStrip();
+
+    state.messages.push({ sender: "user", text });
+    renderChat(true);
+    $("textInput").value = "";
+    $("sendBtn").disabled = true;
+
+    let result;
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemPrompt: buildSystemPrompt(),
+          messages: state.messages
+        })
+      });
+      const data = await res.json();
+
+      if (data.keyNotSet) {
+        state.serverKeyAvailable = false;
+        updateStatusBanner();
+        result = runLocalFallbackAI();
+      } else if (data.result) {
+        state.serverKeyAvailable = true;
+        updateStatusBanner();
+        const parsed = data.result;
+        const up = parsed.updated_profile || {};
+        if (up.name) state.profile.name = up.name;
+        if (up.role) state.profile.role = up.role.toLowerCase();
+        if (up.stateName) state.profile.stateName = up.stateName;
+        if (up.district) state.profile.district = up.district;
+        if (up.landSize) state.profile.landSize = up.landSize;
+        if (Array.isArray(up.crops) && up.crops.length) state.profile.crops = up.crops;
+        if (up.income) state.profile.income = up.income;
+        if (Array.isArray(up.needs) && up.needs.length) state.profile.needs = up.needs;
+        if (typeof up.confirmed === "boolean") state.profile.confirmed = up.confirmed;
+
+        if (state.profile.confirmed && state.profile.role) {
+          state.opportunities = buildPersonalizedSchemes(parsed.matched_scheme_ids || []);
+          renderOpportunities();
+          $("turnBadge").textContent = state.lang === "hi-IN" ? "चरण 3: आवेदन तैयार करें" : "Step 3: Action & Drafts";
+        } else if (state.profile.role) {
+          $("turnBadge").textContent = state.lang === "hi-IN" ? "चरण 2: जानकारी की पुष्टि" : "Step 2: Confirm Details";
+        }
+        result = {
+          reply: parsed.spoken_reply,
+          chips: parsed.quick_replies?.length ? parsed.quick_replies : [state.lang === "hi-IN" ? "हाँ, बिल्कुल सही है" : "Yes, correct"]
+        };
+      } else {
+        result = runLocalFallbackAI();
+      }
+    } catch (err) {
+      result = runLocalFallbackAI();
+    }
+
+    renderProfileStrip();
+    state.messages.push({ sender: "ai", text: result.reply });
+    renderChat(false);
+    renderQuickReplies(result.chips || []);
+    speakText(result.reply);
+    $("sendBtn").disabled = false;
+  }
+
+  function loadFarmerDemo() {
+    setActiveDemoBtn("btnFarmerDemo");
+    const isHi = state.lang === "hi-IN";
+    state.profile = {
+      name: isHi ? "रमेश कुमार" : "Ramesh Kumar",
+      role: "farmer",
+      stateName: "Haryana",
+      district: isHi ? "करनाल" : "Karnal",
+      landSize: isHi ? "3 एकड़" : "3 acres",
+      crops: ["गेहूँ (Wheat)", "धान (Paddy)"],
+      income: isHi ? "₹1.6 लाख / वर्ष" : "₹1.6 Lakh / year",
+      needs: ["सोलर पंप सब्सिडी", "फ़सल बीमा (PMFBY)"],
+      confirmed: true
+    };
+    state.messages = isHi ? [
+      { sender: "ai", text: t("greeting") },
+      { sender: "user", text: "मेरा नाम रमेश कुमार है, मैं करनाल हरियाणा से किसान हूँ। मेरे पास 3 एकड़ ज़मीन है जिसमें गेहूँ और धान उगाता हूँ। मुझे सोलर पंप और फ़सल बीमा चाहिए, मेरी सालाना आय 1.6 लाख है।" },
+      { sender: "ai", text: "मैंने आपकी यह जानकारी समझी है:\nनाम: **रमेश कुमार** • वर्ग: **किसान** • स्थान: **करनाल, Haryana** • ज़मीन: **3 एकड़** • फ़सलें: **गेहूँ, धान** • सालाना आय: **₹1.6 लाख / वर्ष**\n\nक्या यह जानकारी बिल्कुल सही है?" },
+      { sender: "user", text: "हाँ, बिल्कुल सही है।" },
+      { sender: "ai", text: "धन्यवाद! आपके लिए **5 सरकारी योजनाएं** मिली हैं: पीएम-किसान सम्मान निधि (₹6,000/वर्ष), प्रधानमंत्री फ़सल बीमा योजना, पीएम-कुसुम 60–75% सोलर पंप सब्सिडी, किसान क्रेडिट कार्ड (4% ऋण), और हरियाणा मेरी फ़सल मेरा ब्यौरा।" }
+    ] : [
+      { sender: "ai", text: t("greeting") },
+      { sender: "user", text: "My name is Ramesh Kumar, I am a farmer in Karnal Haryana with 3 acres of wheat and paddy. I need solar pump subsidy and crop insurance, annual income is 1.6 lakh." },
+      { sender: "ai", text: "Here is what I understood:\nName: **Ramesh Kumar** • Role: **Farmer** • Location: **Karnal, Haryana** • Land: **3 acres** • Crops: **Wheat, Paddy** • Income: **₹1.6 Lakh/year**. Is this correct?" },
+      { sender: "user", text: "Yes, that is correct." },
+      { sender: "ai", text: "Confirmed! You qualify for **5 verified schemes**: PM-KISAN (₹6,000/yr), PMFBY Crop Insurance, PM-KUSUM Solar Pump Subsidy, Kisan Credit Card (4% loan), and Haryana Meri Fasal Mera Byora." }
+    ];
+    state.opportunities = buildPersonalizedSchemes();
+    renderProfileStrip();
+    renderChat(false);
+    renderOpportunities();
+    renderQuickReplies(isHi ? ["पहला आवेदन ड्राफ्ट तैयार करें", "नया शुरू करें"] : ["Prepare first application draft", "Reset conversation"]);
+    speakText(state.messages[state.messages.length - 1].text);
+  }
+
+  function loadStudentDemo() {
+    setActiveDemoBtn("btnStudentDemo");
+    const isHi = state.lang === "hi-IN";
+    state.profile = {
+      name: isHi ? "अनन्या वर्मा" : "Ananya Verma",
+      role: "student",
+      stateName: "Uttar Pradesh",
+      district: isHi ? "लखनऊ" : "Lucknow",
+      landSize: null,
+      crops: [],
+      income: isHi ? "₹2.2 लाख / वर्ष" : "₹2.2 Lakh / year",
+      needs: ["छात्रवृत्ति (Scholarship)"],
+      confirmed: true
+    };
+    state.messages = isHi ? [
+      { sender: "ai", text: t("greeting") },
+      { sender: "user", text: "मेरा नाम अनन्या वर्मा है, मैं लखनऊ उत्तर प्रदेश से बी.एससी की छात्रा हूँ और परिवार की सालाना आय 2.2 लाख है। मुझे छात्रवृत्ति चाहिए।" },
+      { sender: "ai", text: "पुष्टि करें: नाम: **अनन्या वर्मा** • वर्ग: **छात्र** • स्थान: **लखनऊ, Uttar Pradesh** • आय: **₹2.2 लाख / वर्ष**। क्या यह सही है?" },
+      { sender: "user", text: "जी हाँ, सही है।" },
+      { sender: "ai", text: "बहुत बढ़िया! आप **पीएम-यूएसपी केंद्रीय छात्रवृत्ति (₹20,000/वर्ष)** और **पोस्ट-मैट्रिक शुल्क प्रतिपूर्ति योजना** की पात्र हैं।" }
+    ] : [
+      { sender: "ai", text: t("greeting") },
+      { sender: "user", text: "My name is Ananya Verma, I am a B.Sc student in Lucknow UP with family income 2.2 lakh. I need a scholarship." },
+      { sender: "ai", text: "Confirming: Name: **Ananya Verma** • Role: **Student** • Location: **Lucknow, Uttar Pradesh** • Income: **₹2.2 Lakh/year**. Is this correct?" },
+      { sender: "user", text: "Yes, correct." },
+      { sender: "ai", text: "Verified! You qualify for **PM-USP Central Sector Scholarship (₹20,000/yr)** and **NSP Post-Matric Scholarship**." }
+    ];
+    state.opportunities = buildPersonalizedSchemes();
+    renderProfileStrip();
+    renderChat(false);
+    renderOpportunities();
+    renderQuickReplies(isHi ? ["पहला आवेदन ड्राफ्ट तैयार करें", "नया शुरू करें"] : ["Prepare first application draft", "Reset conversation"]);
+    speakText(state.messages[state.messages.length - 1].text);
+  }
+
+  function resetSession() {
+    setActiveDemoBtn("btnLiveMode");
+    state.profile = {
+      name: null, role: null, stateName: null, district: null,
+      landSize: null, crops: [], income: null, needs: [], confirmed: false
+    };
+    state.opportunities = [];
+    state.messages = [{ sender: "ai", text: t("greeting") }];
+    $("turnBadge").textContent = state.lang === "hi-IN" ? "चरण 1: जानकारी दें" : "Step 1: Tell Everything";
+    renderProfileStrip();
+    renderChat(false);
+    renderOpportunities();
+
+    const chips = state.lang === "hi-IN" ? [
+      "मेरा नाम रमेश है, मैं करनाल हरियाणा से किसान हूँ, 3 एकड़ गेहूँ और धान है, सोलर पंप और फ़सल बीमा चाहिए, आय 1.6 लाख है",
+      "मैं लखनऊ यूपी से छात्र हूँ, परिवार की आय 2 लाख है, छात्रवृत्ति चाहिए",
+      "पुराने बैंक खाते का पैसा कैसे निकालें?"
+    ] : state.lang === "hinglish" ? [
+      "Mera naam Ramesh hai, Karnal Haryana se kisan hoon, 3 acre gehu dhaan, solar pump chahiye, income 1.6 lakh",
+      "Main Lucknow UP se student hoon, income 2 lakh, scholarship chahiye"
+    ] : [
+      "My name is Ramesh, farmer in Karnal Haryana, 3 acres wheat and paddy, need solar pump and crop insurance, income 1.6 lakh",
+      "I am a student in Lucknow UP, family income 2 lakh, need scholarship"
+    ];
+    renderQuickReplies(chips);
+  }
+
+  function setActiveDemoBtn(activeId) {
+    ["btnLiveMode", "btnFarmerDemo", "btnStudentDemo"].forEach(id => {
+      $(id).classList.toggle("active", id === activeId);
+    });
+  }
+
+  function openDraftModal(oppId) {
+    const opp = state.opportunities.find(o => o.id === oppId);
+    if (!opp) return;
+    state.activeDraftId = oppId;
+    const p = state.profile;
+    const langKey = state.lang === "hi-IN" ? "hi-IN" : state.lang === "hinglish" ? "hinglish" : "en-IN";
+    const schemeName = opp.name[langKey] || opp.name["en-IN"];
+    const schemeBenefit = opp.benefit[langKey] || opp.benefit["en-IN"];
+    const docs = opp.docs[langKey] || opp.docs["en-IN"];
+
+    $("modalTitle").textContent = `${state.lang === "hi-IN" ? "आवेदन ड्राफ्ट" : "Draft"}: ${schemeName}`;
+    $("modalSub").textContent = `${t("officialPortal")} ${opp.portal} • ${schemeBenefit}`;
+    $("draftName").value = p.name || "";
+    $("draftLocation").value = [p.district, p.stateName].filter(Boolean).join(", ");
+    $("draftSummary").value = [
+      p.role ? `Role: ${p.role}` : null,
+      p.landSize ? `Land: ${p.landSize}` : null,
+      p.crops.length ? `Crops: ${p.crops.join(", ")}` : null,
+      p.income ? `Income: ${p.income}` : null
+    ].filter(Boolean).join(" | ");
+    $("consentCheck").checked = false;
+    $("packetResult").innerHTML = "";
+
+    $("draftChecklist").innerHTML = docs.map((doc, idx) => `
+      <label class="checklist-item">
+        <input type="checkbox" checked id="doc_${idx}" />
+        <span>${doc}</span>
+      </label>
+    `).join("");
+
+    $("draftModal").classList.add("open");
+  }
+
+  $("generatePacketBtn").onclick = () => {
+    if (!$("consentCheck").checked) {
+      alert(t("consentAlert"));
+      return;
+    }
+    const opp = state.opportunities.find(o => o.id === state.activeDraftId);
+    if (opp) opp.drafted = true;
+    renderOpportunities();
+
+    const langKey = state.lang === "hi-IN" ? "hi-IN" : state.lang === "hinglish" ? "hinglish" : "en-IN";
+    const packet = {
+      application_id: "HS-" + Math.floor(100000 + Math.random() * 900000),
+      scheme: opp.name[langKey] || opp.name["en-IN"],
+      portal: opp.portal,
+      applicant_name: $("draftName").value || "Verified Citizen",
+      location: $("draftLocation").value,
+      verified_profile: $("draftSummary").value,
+      explicit_user_consent: true,
+      generated_at: new Date().toISOString()
+    };
+
+    $("packetResult").innerHTML = `
+      <div style="color:var(--success);font-weight:700;font-size:0.84rem;margin-top:8px;">
+        ${t("packetReadyMsg")}
+      </div>
+      <div class="packet-box">${JSON.stringify(packet, null, 2)}</div>
+    `;
+    speakText(t("packetSpoken"));
+  };
+
+  $("closeModalBtn").onclick = () => $("draftModal").classList.remove("open");
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null;
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.onstart = () => {
+      $("micBtn").classList.add("listening");
+      $("micLabel").textContent = t("micListening");
+      $("micSub").textContent = t("micListeningSub");
+    };
+    recognition.onresult = (event) => {
+      let transcript = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript;
+      }
+      $("textInput").value = transcript;
+      if (event.results[event.results.length - 1].isFinal) {
+        handleUserTurn(transcript);
+      }
+    };
+    recognition.onerror = () => {
+      $("micBtn").classList.remove("listening");
+      $("micLabel").textContent = t("micLabel");
+      $("micSub").textContent = t("micFallback");
+    };
+    recognition.onend = () => {
+      $("micBtn").classList.remove("listening");
+      $("micLabel").textContent = t("micLabel");
+    };
+  }
+
+  $("micBtn").onclick = () => {
+    if (!recognition) {
+      $("micSub").textContent = t("micFallback");
+      $("textInput").focus();
+      return;
+    }
+    recognition.lang = (state.lang === "hi-IN" || state.lang === "hinglish") ? "hi-IN" : "en-IN";
+    try { recognition.start(); } catch (e) { recognition.stop(); }
+  };
+
+  $("chatForm").onsubmit = (e) => {
+    e.preventDefault();
+    handleUserTurn($("textInput").value);
+  };
+
+  $("langSelect").onchange = (e) => {
+    state.lang = e.target.value;
+    applyLanguageToUI();
+    resetSession();
+    speakText(t("greeting"));
+  };
+
+  $("ttsToggleBtn").onclick = () => {
+    state.ttsEnabled = !state.ttsEnabled;
+    $("ttsToggleBtn").textContent = state.ttsEnabled ? t("ttsOn") : t("ttsOff");
+    if (!state.ttsEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  };
+
+  $("btnLiveMode").onclick = resetSession;
+  $("btnFarmerDemo").onclick = loadFarmerDemo;
+  $("btnStudentDemo").onclick = loadStudentDemo;
+  $("btnReset").onclick = resetSession;
+
+  applyLanguageToUI();
+  resetSession();
+</script>
+</body>
+</html>
